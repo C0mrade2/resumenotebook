@@ -44,6 +44,8 @@ export function NewQuestionClientPage({
       setStatus("awaiting-answer")
     },
     onError: error => {
+      //console.log(JSON.stringify(error));
+      console.error("AI SDK Error:", error);
       errorToast(error.message)
     },
   })

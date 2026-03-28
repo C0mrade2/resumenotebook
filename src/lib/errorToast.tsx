@@ -25,6 +25,5 @@ export function errorToast(message: string)  {
         return
     }
 
-
     toast.error(message)
 }

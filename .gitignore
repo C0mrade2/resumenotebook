@@ -419,3 +419,6 @@ code/.containers/db/
 code/spa/.containers
 code/spa/.angular/
 code/spa/build/
+
+# clerk configuration (can include secrets)
+/.clerk/
