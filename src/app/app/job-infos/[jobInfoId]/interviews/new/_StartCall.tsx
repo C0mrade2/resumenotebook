@@ -34,10 +34,12 @@ export function StartCall({jobInfo, user, accessToken}: {accessToken: string, jo
     //durationRef is basically an access point in order to get the access to our current time
     //In order for us to later set this time for our current callDurationTimestamp we will use later in both --> updating DB for that
     //specific interview row and also for UI experience
-    const durationRef = useRef(callDurationTimestamp);
-    durationRef.current = callDurationTimestamp; //I've got my current duration to be set up to callDurationTimestamp const 
+const durationRef = useRef(callDurationTimestamp);
 
-
+// Update the ref whenever callDurationTimestamp changes
+useEffect(() => {
+    durationRef.current = callDurationTimestamp;
+}, [callDurationTimestamp]);
 
     //Syncing for the chatId of hume AI API
     useEffect(() => {

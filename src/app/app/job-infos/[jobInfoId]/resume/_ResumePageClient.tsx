@@ -29,12 +29,15 @@ export function ResumePageClient({jobInfoId} : {jobInfoId: string}) {
     const {object: aiAnalysis, isLoading, submit: generateAnalysis} = useObject({
         api: "/api/ai/resume/analysis",
         schema: aiAnalyzeSchema,
-        onError: (err) => console.log("CLIENT_SIDE_ERROR:", err), // ADD THIS
         //When we are performing generateAnalysis with our body that has jobInfoId and the file data
         //Our useObject --> usually sends out the data to the API route. But by defining the fetch prop here --> we are
         //telling the useObject not to send the data but to repackage it with URL, options (that contains header) and the body itself (based on the formData object)
         //And only then returning that sort of comabined fetched data to API route
 
+
+        //I also need to put the break point when I will be fetching data (basically my file that I've got in fileRef.current),
+        //jobInfoId + adding up the headers and deleting header blocking the formData array
+        //Also adding up the url
         fetch: (url, options) => { //My URL here is the actual destination to api.
             //First of all --> we need to set up the header (key-valued pair of plain text)
             //that can tell the server on how to treat my body 
@@ -60,10 +63,14 @@ export function ResumePageClient({jobInfoId} : {jobInfoId: string}) {
     //And I will be awaiting for an object of aiAnalysis
 
 
-    //Now --> i'd like to set up the file upload logic that will stand as the function 
+    //Adding up the break point right after we've received the file out of our event object.
+    //We need to verify that the file object from the event object is captured correctly inside of our
+    //handleFileUpload
     function handleFileUpload(file: File) {
-        //First of all --> setting up our private storage of fileRef to be that file that we receive rn
-        fileRef.current = file;
+
+      //This is the check right here --> Once I've received the file out of my event object
+      //I'd like to go and check whether the file is there, whether the file.size is more than 10mb and whether the file is of specific format
+      fileRef.current = file;
  
         //Check
         //If file is null --> stop the program
@@ -87,6 +94,11 @@ export function ResumePageClient({jobInfoId} : {jobInfoId: string}) {
         }
 
 
+        //Reason why I am setting the up generateAnalysis as null --> to trigger that
+        //My fetch logic is triggered
+        //Whenever the generateAnalysis with the prop of null is called --> the useObject hook is going to re-trigger and create
+        //the fetch prop with url + headers from options and also formData array that contains the jobInfoId and also fileRef.current as entry props
+        //Later --> hook is going to return that specific body of data fetched all together (url + object of headers, options, and body that contains the data from formData array)
         generateAnalysis(null)
     }
 

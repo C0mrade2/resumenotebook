@@ -50,7 +50,6 @@ export async function POST(req: Request) {
     }
     
     const jobInfo = await getJobInfo(jobInfoId, userId);
-
     if(jobInfo == null) {
         return new Response("You do not have permission to do this", {status: 403})
     }

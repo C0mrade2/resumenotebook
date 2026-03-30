@@ -32,8 +32,11 @@ export function generateAiQuestion({
   )
 
   return streamText({
-    model: google("gemini-2.5-flash"),
+    model: google("gemini-1.5-flash"),
     onFinish: ({ text }) => onFinish(text),
+    onError: (error) => {
+      console.error("AI Question Generation Error:", error);
+    },
     messages: [
       ...previousMessages,
       {
@@ -73,10 +76,13 @@ export function generateAiQuestionFeedback({
   answer: string
 }) {
   return streamText({
-    model: google("gemini-2.5-flash"),
+    model: google("gemini-1.5-flash"),
     prompt: answer,
     maxSteps: 10,
     experimental_continueSteps: true,
+    onError: (error) => {
+      console.error("AI Feedback Generation Error:", error);
+    },
     system: `You are an expert technical interviewer. Your job is to evaluate the candidate's answer to a technical interview question.
 
 The original question was:

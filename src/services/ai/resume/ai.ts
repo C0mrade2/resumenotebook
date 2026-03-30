@@ -22,6 +22,7 @@ export async function analyzeResumeForJob({
 
     return streamObject({
             model: google("gemini-2.5-flash"),
+            //I am setting up the aiAnalyzeSchema (AI SDK is converting it into JSON for AI to understand)
             schema: aiAnalyzeSchema,
             //This is our actual prompt but it takes more information then the actual regular prompt.
             //Ai needs more context on who it's talking to (it can be either role of the user or manager and etc)
